@@ -83,13 +83,10 @@ public class DBConnection {
 
                                 if (creds.contains(":")) {
                                     String[] parts = creds.split(":", 2);
-                                    if (envUser == null || envUser.isBlank() || "root".equals(envUser)) {
-                                        username = parts[0];
-                                    }
-                                    if (envPass == null || envPass.isBlank() || "root".equals(envPass)) {
-                                        password = parts[1];
-                                    }
-                                } else if (envUser == null || envUser.isBlank() || "root".equals(envUser)) {
+                                    // Embedded credentials in URL ALWAYS take precedence over leftover/stale env vars!
+                                    username = parts[0];
+                                    password = parts[1];
+                                } else {
                                     username = creds;
                                 }
                                 envUrl = prefix + hostAndQuery;

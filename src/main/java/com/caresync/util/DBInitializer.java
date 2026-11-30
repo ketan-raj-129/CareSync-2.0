@@ -77,11 +77,7 @@ public class DBInitializer {
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
                  Statement stmt = conn.createStatement()) {
 
-                if (DBConnection.isPostgres()) {
-                    try {
-                        stmt.execute("SET session_replication_role = 'replica'");
-                    } catch (SQLException ignored) {}
-                } else {
+                if (!DBConnection.isPostgres()) {
                     try {
                         stmt.execute("SET FOREIGN_KEY_CHECKS = 0");
                     } catch (SQLException ignored) {}
@@ -132,11 +128,7 @@ public class DBInitializer {
                     } catch (SQLException ignored) {}
                 }
 
-                if (DBConnection.isPostgres()) {
-                    try {
-                        stmt.execute("SET session_replication_role = 'origin'");
-                    } catch (SQLException ignored) {}
-                } else {
+                if (!DBConnection.isPostgres()) {
                     try {
                         stmt.execute("SET FOREIGN_KEY_CHECKS = 1");
                     } catch (SQLException ignored) {}

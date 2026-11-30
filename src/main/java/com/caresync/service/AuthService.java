@@ -29,7 +29,13 @@ public class AuthService {
             throw new AuthenticationException("Email and password are required.");
         }
 
-        User user = userDAO.findByEmail(email.trim().toLowerCase());
+        User user;
+        try {
+            user = userDAO.findByEmail(email.trim().toLowerCase());
+        } catch (com.caresync.exception.DatabaseException e) {
+            throw new AuthenticationException("Database connection error: " + (e.getCause() != null ? e.getCause().getMessage() : e.getMessage()));
+        }
+
         if (user == null) {
             throw new AuthenticationException("Invalid email or password.");
         }

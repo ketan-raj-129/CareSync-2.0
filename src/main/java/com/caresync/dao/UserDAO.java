@@ -47,7 +47,7 @@ public class UserDAO implements GenericDAO<User> {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new com.caresync.exception.DatabaseException("Database error: " + e.getMessage(), e);
         }
         return null;
     }

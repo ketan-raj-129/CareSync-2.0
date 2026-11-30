@@ -52,4 +52,9 @@ public class DatabaseIntegrationTest {
         assertTrue(stats.containsKey("TOTAL"));
         assertTrue(stats.get("TOTAL") >= 1);
     }
+
+    @Test
+    public void testDBInitializer() {
+        assertDoesNotThrow(() -> com.caresync.util.DBInitializer.initialize());
+    }
 }

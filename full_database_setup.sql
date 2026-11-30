@@ -530,8 +530,8 @@ LIMIT 1;
 
 -- Additional Specialized Physicians
 INSERT INTO users (full_name, email, password, phone, role, status) VALUES
-('Dr. Leonard McCoy', 'doctor4@caresync.com', 'a0zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0104', 'DOCTOR', 'ACTIVE'),
-('Dr. Gregory House', 'doctor5@caresync.com', 'a0zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0105', 'DOCTOR', 'ACTIVE')
+('Dr. Leonard McCoy', 'doctor4@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0104', 'DOCTOR', 'ACTIVE'),
+('Dr. Gregory House', 'doctor5@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0105', 'DOCTOR', 'ACTIVE')
 ON DUPLICATE KEY UPDATE full_name=VALUES(full_name);
 
 INSERT INTO doctors (user_id, specialization, qualification, experience_years, consultation_fee, bio)

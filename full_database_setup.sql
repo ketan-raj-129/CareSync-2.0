@@ -1,6 +1,15 @@
--- CareSync 2.0 Full Database Setup Script
+-- =========================================================================
+-- CareSync 2.0 Centralized Hospital Management System
+-- Complete Standalone Database Initialization & Full Seed Script
+-- =========================================================================
+
+SET FOREIGN_KEY_CHECKS = 0;
 CREATE DATABASE IF NOT EXISTS caresync_db;
 USE caresync_db;
+
+-- CareSync 2.0 Full Database Setup Script
+
+
 
 -- CareSync Database Schema & Initial Seed Data
 
@@ -270,6 +279,8 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     log_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NULL,
     action VARCHAR(100) NOT NULL,
+    entity VARCHAR(50) NULL,
+    entity_id INT NULL,
     details TEXT,
     ip_address VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -515,3 +526,48 @@ SELECT a.patient_id, a.doctor_id, a.appointment_id, 'Mild Stage 1 Essential Hype
 FROM appointments a
 WHERE a.status = 'COMPLETED'
 LIMIT 1;
+
+
+-- Additional Specialized Physicians
+INSERT INTO users (full_name, email, password, phone, role, status) VALUES
+('Dr. Leonard McCoy', 'doctor4@caresync.com', 'a0zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0104', 'DOCTOR', 'ACTIVE'),
+('Dr. Gregory House', 'doctor5@caresync.com', 'a0zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0105', 'DOCTOR', 'ACTIVE')
+ON DUPLICATE KEY UPDATE full_name=VALUES(full_name);
+
+INSERT INTO doctors (user_id, specialization, qualification, experience_years, consultation_fee, bio)
+SELECT user_id, 'Emergency Medicine', 'MD - Johns Hopkins Medicine', 15, 140.00, 'Chief of trauma care, emergency medicine triage specialist, and resuscitation director.'
+FROM users WHERE email = 'doctor4@caresync.com'
+ON DUPLICATE KEY UPDATE specialization=VALUES(specialization);
+
+INSERT INTO doctors (user_id, specialization, qualification, experience_years, consultation_fee, bio)
+SELECT user_id, 'Internal Medicine & Diagnostics', 'MD - Oxford University', 20, 160.00, 'Board-certified diagnostician specializing in complex multisystem pathology and infectious diseases.'
+FROM users WHERE email = 'doctor5@caresync.com'
+ON DUPLICATE KEY UPDATE specialization=VALUES(specialization);
+
+
+-- Additional Inpatient Beds
+INSERT INTO beds (ward_id, bed_number, status) VALUES
+(1, 'BED-A103', 'AVAILABLE'),
+(1, 'BED-A104', 'AVAILABLE'),
+(1, 'BED-A105', 'AVAILABLE'),
+(2, 'ICU-02', 'AVAILABLE'),
+(2, 'ICU-03', 'AVAILABLE'),
+(3, 'SURG-302', 'AVAILABLE'),
+(3, 'SURG-303', 'AVAILABLE'),
+(4, 'PED-402', 'AVAILABLE')
+ON DUPLICATE KEY UPDATE status=VALUES(status);
+
+
+-- Baseline System Audit Logs
+INSERT INTO audit_logs (user_id, action, entity, entity_id, details, ip_address) VALUES
+(1, 'SYSTEM_STARTUP', 'SYSTEM', 1, 'CareSync Hospital Platform initialized with multi-department modules.', '127.0.0.1'),
+(1, 'ADMIT_PATIENT', 'ADMISSION', 1, 'Admitted patient John Doe to General Medical Wing Bed BED-A101.', '192.168.1.10'),
+(2, 'ORDER_LAB_TEST', 'LAB_ORDER', 1, 'Ordered Complete Blood Count (CBC) test for patient John Doe.', '192.168.1.25'),
+(11, 'UPDATE_LAB_STATUS', 'LAB_ORDER', 1, 'Specimen collected by Laboratory technician Clara Oswald.', '192.168.1.40'),
+(11, 'COMPLETE_LAB_TEST', 'LAB_ORDER', 1, 'Laboratory analysis certified and published to Patient EHR.', '192.168.1.40'),
+(10, 'DISPENSE_MEDICINE', 'PRESCRIPTION_ITEM', 1, 'Dispensed 10x Amoxicillin 500mg from Pharmacy stock.', '192.168.1.35'),
+(12, 'CREATE_INVOICE', 'INVOICE', 1, 'Generated outpatient consultation and diagnostic invoice.', '192.168.1.15'),
+(12, 'RECORD_PAYMENT', 'PAYMENT', 1, 'Received 50.00 payment via Card for invoice #1.', '192.168.1.15');
+
+SET FOREIGN_KEY_CHECKS = 1;
+

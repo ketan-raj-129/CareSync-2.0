@@ -7,14 +7,14 @@ USE caresync_db;
 
 -- Insert Admin
 INSERT INTO users (full_name, email, password, phone, role, status) VALUES
-('System Administrator', 'admin@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0100', 'ADMIN', 'ACTIVE')
+('System Administrator', 'admin@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0100', 'ADMIN', 'ACTIVE')
 ON DUPLICATE KEY UPDATE full_name=VALUES(full_name);
 
 -- Insert Doctors (Users)
 INSERT INTO users (full_name, email, password, phone, role, status) VALUES
-('Dr. Sarah Jenkins', 'doctor1@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0101', 'DOCTOR', 'ACTIVE'),
-('Dr. Michael Chang', 'doctor2@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0102', 'DOCTOR', 'ACTIVE'),
-('Dr. Emily Rodriguez', 'doctor3@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0103', 'DOCTOR', 'ACTIVE')
+('Dr. Sarah Jenkins', 'doctor1@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0101', 'DOCTOR', 'ACTIVE'),
+('Dr. Michael Chang', 'doctor2@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0102', 'DOCTOR', 'ACTIVE'),
+('Dr. Emily Rodriguez', 'doctor3@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0103', 'DOCTOR', 'ACTIVE')
 ON DUPLICATE KEY UPDATE full_name=VALUES(full_name);
 
 -- Insert Doctor Details
@@ -35,11 +35,11 @@ ON DUPLICATE KEY UPDATE specialization=VALUES(specialization);
 
 -- Insert Patients (Users)
 INSERT INTO users (full_name, email, password, phone, role, status) VALUES
-('John Doe', 'patient1@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0201', 'PATIENT', 'ACTIVE'),
-('Jane Smith', 'patient2@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0202', 'PATIENT', 'ACTIVE'),
-('Robert Johnson', 'patient3@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0203', 'PATIENT', 'ACTIVE'),
-('Alice Williams', 'patient4@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0204', 'PATIENT', 'ACTIVE'),
-('David Brown', 'patient5@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0205', 'PATIENT', 'ACTIVE')
+('John Doe', 'patient1@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0201', 'PATIENT', 'ACTIVE'),
+('Jane Smith', 'patient2@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0202', 'PATIENT', 'ACTIVE'),
+('Robert Johnson', 'patient3@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0203', 'PATIENT', 'ACTIVE'),
+('Alice Williams', 'patient4@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0204', 'PATIENT', 'ACTIVE'),
+('David Brown', 'patient5@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0205', 'PATIENT', 'ACTIVE')
 ON DUPLICATE KEY UPDATE full_name=VALUES(full_name);
 
 -- Insert Patient Details

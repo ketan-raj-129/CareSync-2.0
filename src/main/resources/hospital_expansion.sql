@@ -179,9 +179,9 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 -- Insert Operational Staff (Pharmacist, Lab Tech, Receptionist)
 INSERT INTO users (full_name, email, password, phone, role, status) VALUES
-('James Wilson (PharmD)', 'pharmacist@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0301', 'PHARMACIST', 'ACTIVE'),
-('Clara Oswald (MLS)', 'lab@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0302', 'LAB_TECHNICIAN', 'ACTIVE'),
-('Donna Noble (Front Desk)', 'reception@caresync.com', '$2a$10$7zB35sWJqSsykO3vV0iFvOz9X2gQ9c9Y.GjC8f6s3f0P9g4b1V.0i', '+1 555-0303', 'RECEPTIONIST', 'ACTIVE')
+('James Wilson (PharmD)', 'pharmacist@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0301', 'PHARMACIST', 'ACTIVE'),
+('Clara Oswald (MLS)', 'lab@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0302', 'LAB_TECHNICIAN', 'ACTIVE'),
+('Donna Noble (Front Desk)', 'reception@caresync.com', '$2a$10$kEXRppq71VXwCetelSKFU.uYk5GgEHHaKf2kbLdfhZ7Dh5mCoQqyO', '+1 555-0303', 'RECEPTIONIST', 'ACTIVE')
 ON DUPLICATE KEY UPDATE full_name=VALUES(full_name);
 
 -- Insert Hospital Departments

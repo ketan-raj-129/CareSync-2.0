@@ -53,6 +53,13 @@
             <version>8.3.0</version>
         </dependency>
 
+        <!-- PostgreSQL JDBC Driver for Neon / Supabase / Cloud Postgres -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.2</version>
+        </dependency>
+
         <!-- Password Hashing (BCrypt) -->
         <dependency>
             <groupId>org.mindrot</groupId>

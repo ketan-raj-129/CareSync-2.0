@@ -264,6 +264,10 @@ public class AppointmentDAO implements GenericDAO<Appointment> {
 
     public List<Appointment> getUpcomingWithinHours(int hours) {
         List<Appointment> list = new ArrayList<>();
+        String timeCondition = DBConnection.isPostgres() ?
+                "(a.appointment_date + a.start_time) BETWEEN NOW() AND (NOW() + (? * INTERVAL '1 hour')) " :
+                "TIMESTAMP(a.appointment_date, a.start_time) BETWEEN NOW() AND DATE_ADD(NOW(), INTERVAL ? HOUR) ";
+
         String sql = "SELECT a.*, " +
                      "uDoc.full_name AS doctor_name, d.specialization AS doctor_specialization, " +
                      "uPat.full_name AS patient_name, uPat.phone AS patient_phone, p.gender AS patient_gender, " +
@@ -274,7 +278,7 @@ public class AppointmentDAO implements GenericDAO<Appointment> {
                      "JOIN patients p ON a.patient_id = p.patient_id " +
                      "JOIN users uPat ON p.user_id = uPat.user_id " +
                      "WHERE a.status = 'CONFIRMED' " +
-                     "AND TIMESTAMP(a.appointment_date, a.start_time) BETWEEN NOW() AND DATE_ADD(NOW(), INTERVAL ? HOUR) " +
+                     "AND " + timeCondition +
                      "ORDER BY a.appointment_date ASC, a.start_time ASC";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {

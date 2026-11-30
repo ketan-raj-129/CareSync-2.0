@@ -44,8 +44,11 @@ public class SystemSettingDAO {
     }
 
     public boolean updateSetting(String key, String value) {
-        String sql = "INSERT INTO system_settings (setting_key, setting_value) VALUES (?, ?) " +
-                     "ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)";
+        String sql = DBConnection.isPostgres() ?
+                "INSERT INTO system_settings (setting_key, setting_value) VALUES (?, ?) " +
+                "ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value" :
+                "INSERT INTO system_settings (setting_key, setting_value) VALUES (?, ?) " +
+                "ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, key);

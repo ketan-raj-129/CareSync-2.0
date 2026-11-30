@@ -48,8 +48,9 @@ public class DBInitializer {
             }
 
             if (needsSeeding) {
-                System.out.println("[DBInitializer] Database requires schema initialization or seed data. Running automated setup...");
-                runScript(conn, "/full_database_setup.sql");
+                String script = DBConnection.isPostgres() ? "/full_database_setup_postgres.sql" : "/full_database_setup.sql";
+                System.out.println("[DBInitializer] Database requires schema initialization or seed data. Running automated setup using " + script + "...");
+                runScript(conn, script);
                 System.out.println("[DBInitializer] Database initialization and seed completed.");
             } else {
                 System.out.println("[DBInitializer] Database already seeded with required records.");
@@ -76,9 +77,15 @@ public class DBInitializer {
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
                  Statement stmt = conn.createStatement()) {
 
-                try {
-                    stmt.execute("SET FOREIGN_KEY_CHECKS = 0");
-                } catch (SQLException ignored) {}
+                if (DBConnection.isPostgres()) {
+                    try {
+                        stmt.execute("SET session_replication_role = 'replica'");
+                    } catch (SQLException ignored) {}
+                } else {
+                    try {
+                        stmt.execute("SET FOREIGN_KEY_CHECKS = 0");
+                    } catch (SQLException ignored) {}
+                }
 
                 StringBuilder sb = new StringBuilder();
                 String line;
@@ -125,9 +132,15 @@ public class DBInitializer {
                     } catch (SQLException ignored) {}
                 }
 
-                try {
-                    stmt.execute("SET FOREIGN_KEY_CHECKS = 1");
-                } catch (SQLException ignored) {}
+                if (DBConnection.isPostgres()) {
+                    try {
+                        stmt.execute("SET session_replication_role = 'origin'");
+                    } catch (SQLException ignored) {}
+                } else {
+                    try {
+                        stmt.execute("SET FOREIGN_KEY_CHECKS = 1");
+                    } catch (SQLException ignored) {}
+                }
 
                 System.out.println("[DBInitializer] Executed " + count + " SQL statements successfully.");
             }
